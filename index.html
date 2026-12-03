@@ -6,12 +6,10 @@
 <title>You Are Perfect ✈️💖</title>
 <style>
 *{box-sizing:border-box}
+:root{--photo:url('PHOTO-2026-12-03-13-48-06%202.jpg');--ov:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6))}
 html,body{margin:0;height:100%;font-family:system-ui,sans-serif;overflow:hidden;color:#fff}
-#bg{position:fixed;inset:0;background-color:#ee9ca7;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('PHOTO-2026-12-03-13-48-06%202.jpg');background-size:cover;background-position:center;z-index:0;transition:transform 8s ease,opacity 1s ease}
+#bg{position:fixed;inset:0;background-color:#ee9ca7;background-image:var(--ov),var(--photo);background-size:cover;background-position:center;z-index:0;transition:transform 8s ease}
 body.flying #bg{transform:scale(1.15)}
-#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#8ec5fc 0%,#e0c3fc 55%,#ffd1dc 100%);opacity:0;transition:opacity 1s ease}
-body.sky #bg{opacity:0}
-body.sky #sky{opacity:1}
 .page{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transform:translateY(60px) scale(.96);transition:all .8s ease}
 .page.active{opacity:1;pointer-events:auto;transform:none}
 .page.gone{opacity:0;transform:translateY(-80px) scale(1.04)}
@@ -35,15 +33,10 @@ button.alt{background:#fff;color:#333}
 .dots{position:fixed;bottom:18px;left:0;right:0;text-align:center;z-index:3}
 .dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 4px}
 .dots span.on{background:#fff}
-body.sky .dots span{background:rgba(80,60,140,.3)}
-body.sky .dots span.on{background:#6a4fb3}
 .heart{position:fixed;bottom:-40px;z-index:6;animation:up 3s ease-in forwards;pointer-events:none}
 @keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 
-/* sky page */
-.page.skypage{color:#3b2a6b}
-.page.skypage p,.page.skypage h2{text-shadow:none}
-.pass{width:min(80vw,340px);max-height:34vh;object-fit:contain;border-radius:14px;box-shadow:0 14px 30px rgba(60,40,120,.35);opacity:0;background:#fff}
+.pass{width:min(80vw,340px);max-height:34vh;object-fit:contain;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;background:#fff}
 .page.active .pass{animation:flyin 2.4s cubic-bezier(.2,.8,.3,1) forwards,hover 3.5s ease-in-out 2.4s infinite}
 @keyframes flyin{0%{opacity:1;transform:translate(-120vw,60vh) rotate(-35deg) scale(.4)}60%{opacity:1;transform:translate(8vw,-6vh) rotate(8deg) scale(1.05)}100%{opacity:1;transform:translate(0,0) rotate(-3deg) scale(1)}}
 @keyframes hover{0%,100%{opacity:1;transform:translateY(0) rotate(-3deg)}50%{opacity:1;transform:translateY(-14px) rotate(3deg)}}
@@ -57,11 +50,13 @@ body.sky .dots span.on{background:#6a4fb3}
 .skybtn{opacity:0}
 .page.active .skybtn{animation:fadeup .8s ease 6.2s forwards}
 @keyframes fadeup{to{opacity:1;transform:none}}
+
+.page.long{justify-content:flex-start;overflow-y:auto;padding-top:36px;padding-bottom:70px}
+.poem{font-size:1.05rem;line-height:1.6}
 </style>
 </head>
 <body>
 <div id="bg"></div>
-<div id="sky"></div>
 <div class="cloud" style="top:12%;animation-duration:40s">☁️</div>
 <div class="cloud" style="top:70%;animation-duration:60s;font-size:6rem">☁️</div>
 <div class="plane" id="plane">✈️</div>
@@ -79,15 +74,15 @@ body.sky .dots span.on{background:#6a4fb3}
   <button onclick="takeoff()">Take off ✈️</button>
 </div>
 
-<!-- PAGE 2: welcome -->
-<div class="page">
+<!-- PAGE 2: welcome (own photo) -->
+<div class="page" data-photo="boarding.jpg" data-ov="linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55))">
   <h1>Welcome aboard babay 💖</h1>
   <p>Apni seat ki peti band le, because you are gonna experience a love storm ⛈️💕</p>
   <button onclick="next()">Bhale 😌</button>
 </div>
 
-<!-- PAGE 3: sky + flying boarding pass -->
-<div class="page skypage" data-theme="sky">
+<!-- PAGE 3: gulli (own photo) -->
+<div class="page" data-photo="gulli.jpg" data-ov="linear-gradient(rgba(70,35,130,.40),rgba(40,20,90,.60))">
   <img class="pass" src="boarding-pass.jpg" alt="" onerror="this.style.display='none'">
   <h2 class="line big2 l1">You make me so happy, Gulli 🥹</h2>
   <p class="line l2">Tu meri sab bato pe hasti hai 😂</p>
@@ -98,20 +93,26 @@ body.sky .dots span.on{background:#6a4fb3}
 
 <!-- PAGE 4: inside joke -->
 <div class="page">
-  <h2>Our inside joke 🕊️</h2>
+  <h2>Teri iss line pe fida ho gaya tha main 😍</h2>
   <div class="glass" style="font-style:italic;font-size:1.25rem">"Arey arey udo mat, tum to udne ke liye bani ho"</div>
-  <p>And that's exactly why I'm asking you the next thing, Gadhi... 🥹</p>
-  <button onclick="next()">Almost there 🌅</button>
+  <p>Ab bas ye to dhyan se soch samajh ke, 3 mahine ka time leke boliyo agle sawal ka jawab 😌</p>
+  <button onclick="next()">Yallah habibti 💃</button>
 </div>
 
 <!-- PAGE 5: the ask -->
-<div class="page">
-  <h1>Saniya... 🥺</h1>
-  <h2>Would you be my permanent flying partner? ✈️💖</h2>
-  <p>(Yes, I know you're already my girlfriend. This is the upgrade.)</p>
+<div class="page long">
+  <h1>Saniya Khushi Gurbani 💖</h1>
+  <p class="poem">
+    Zindagi ka safar bahut lamba hai, kya tum mujhe tham ke chal paogi? 🤝<br><br>
+    Jab bhi thand aayegi, mujhe gale lagaogi kya? 🫂<br><br>
+    Aansuon ki barish mein chhata leke mujhe samjhaogi kya? ☔<br><br>
+    Meri shakal pe jhurriyan pad jaane ke baad bhi, mujhse pyaar kar paogi kya? 👴💕<br><br>
+    Zindagi ka safar bahut lamba hai, mera haath pakad ke chal paogi kya? 💖
+  </p>
+  <h2>Kya tum meri girlfriend banna chahogi? 🙈</h2>
   <div>
-    <button id="yes">Yes, forever 💖</button>
-    <button id="no" class="alt">No</button>
+    <button id="yes">Haan 💖</button>
+    <button id="no" class="alt">Na</button>
   </div>
   <p id="msg"></p>
 </div>
@@ -119,17 +120,24 @@ body.sky .dots span.on{background:#6a4fb3}
 <div class="dots" id="dots"></div>
 
 <script>
+const DEF_PHOTO="url('PHOTO-2026-12-03-13-48-06%202.jpg')";
+const DEF_OV="linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6))";
 const pages=[...document.querySelectorAll('.page')];
 const dots=document.getElementById('dots');
 pages.forEach(()=>dots.appendChild(document.createElement('span')));
 let cur=0;
 dots.children[0].classList.add('on');
+function setBg(p){
+  const photo=p.dataset.photo?"url('"+encodeURI(p.dataset.photo)+"')":DEF_PHOTO;
+  document.documentElement.style.setProperty('--photo',photo);
+  document.documentElement.style.setProperty('--ov',p.dataset.ov||DEF_OV);
+}
 function show(n){
   const old=pages[cur];
   old.classList.remove('active');old.classList.add('gone');
   setTimeout(()=>old.classList.remove('gone'),800);
   cur=n;pages[cur].classList.add('active');
-  document.body.classList.toggle('sky',pages[cur].dataset.theme==='sky');
+  setBg(pages[cur]);
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
 }
 function next(){if(cur<pages.length-1)show(cur+1)}
@@ -142,8 +150,8 @@ no.addEventListener('mouseover',run);
 no.addEventListener('touchstart',run);
 no.addEventListener('click',()=>msg.textContent='Nice try Gadhi 😏 that button has been grounded.');
 yes.addEventListener('click',()=>{
-  msg.textContent='YAYYY 🎉 Flight confirmed. Permanent flying partners. I love you Saniya! 💕';
-  yes.textContent='Cleared for takeoff 🛫';
+  msg.textContent='YAYYY 🎉 Ab officially meri girlfriend (again) 😎 I love you Saniya! 💕';
+  yes.textContent='Best decision ever 💖';
   swoosh();
   for(let i=0;i<30;i++){
     const h=document.createElement('div');h.className='heart';
