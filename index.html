@@ -36,13 +36,13 @@ button:active{transform:scale(.96)}
 .wal-hint{transition:opacity .4s;animation:hint 2s ease-in-out infinite}
 .wallet{position:relative;width:min(80vw,280px);height:180px;perspective:800px;animation:bob 3s ease-in-out infinite;margin-top:60px}
 .wallet>div{position:absolute;left:0;right:0}
-.w-back{top:0;height:180px;border-radius:14px;background:#7a2e45;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.w-back{top:0;height:180px;border-radius:14px;background-color:#7a2e45;background-image:linear-gradient(rgba(120,30,60,.5),rgba(120,30,60,.7)),url('wallet.jpg');background-size:cover;background-position:center;box-shadow:0 20px 40px rgba(0,0,0,.55)}
 .w-ticket{left:12px;right:12px;top:22px;height:140px;border-radius:10px;background:#fff;color:#333;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;z-index:1;transition:transform 1.2s cubic-bezier(.2,.8,.3,1) .7s}
 .w-ticket small{color:#999;letter-spacing:2px;font-size:.7rem}
 .w-ticket b{font-size:1.15rem;color:#e63462}
 .w-ticket span{font-size:.8rem;color:#777}
-.w-front{bottom:0;height:118px;border-radius:6px 6px 14px 14px;background:linear-gradient(160deg,#b0405f,#8c2f4b);border-top:2px dashed rgba(255,255,255,.35);z-index:2}
-.w-flap{top:0;height:96px;border-radius:14px 14px 50% 50%/14px 14px 40px 40px;background:linear-gradient(180deg,#c14b6b,#a23a58);transform-origin:top center;transition:transform .8s ease;z-index:3}
+.w-front{bottom:0;height:118px;border-radius:6px 6px 14px 14px;background-color:#a23a58;background-image:linear-gradient(rgba(120,30,60,.25),rgba(120,30,60,.45)),url('wallet.jpg');background-size:cover;background-position:center;border-top:2px dashed rgba(255,255,255,.55);z-index:2}
+.w-flap{top:0;height:96px;border-radius:14px 14px 50% 50%/14px 14px 40px 40px;background-color:#c14b6b;background-image:linear-gradient(rgba(120,30,60,.35),rgba(120,30,60,.55)),url('wallet.jpg');background-size:cover;background-position:top center;transform-origin:top center;transition:transform .8s ease;z-index:3}
 .w-clasp{left:50%;right:auto;top:74px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#ffd36b;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity .3s;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .wallet.open .w-flap{transform:rotateX(180deg);z-index:0}
 .wallet.open .w-clasp{opacity:0}
@@ -233,7 +233,7 @@ const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DEF_PHOTO="url('PHOTO-2026-12-03-13-48-06%202.jpg')";
 const DEF_OV="linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6))";
-const START=93; // song start time: 1:33 in seconds
+const START=98; // song start time: 1:33 in seconds
 const pages=[...document.querySelectorAll('.page')];
 const dots=$('#dots'),wipe=$('#wipe'),song=$('#song');
 let cur=0,busy=false,started=false,opened=false,timers=[];
