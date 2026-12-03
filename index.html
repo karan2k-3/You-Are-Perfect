@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Are Perfect 💖</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#ffdde1,#ee9ca7);color:#333;text-align:center;overflow-x:hidden}
+  section{padding:60px 20px}
+  h1{font-size:2.4rem}
+  .card{background:#fff;border-radius:16px;padding:20px;max-width:420px;margin:15px auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  button{font-size:1.1rem;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;margin:8px}
+  #yes{background:#e63462;color:#fff}
+  #no{background:#ddd}
+  .joke{font-style:italic;font-size:1.2rem}
+  .bird{font-size:3rem;display:inline-block;animation:fly 3s ease-in-out infinite}
+  @keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Hey Saniya 👀💖</h1>
+  <p>aka <b>Gadhi</b>. I made this whole website just for you. Yes, I'm that whipped. 😌</p>
+</section>
+
+<section>
+  <h2>Reasons I'm the luckiest guy alive 🍀</h2>
+  <div class="card">1. You make my worst days better 💕</div>
+  <div class="card">2. You laugh at my terrible jokes (mostly) 😂</div>
+  <div class="card">3. You put up with my coding obsession 💻</div>
+  <div class="card">4. You are literally perfect. Hence the repo name 😎</div>
+</section>
+
+<section>
+  <h2>Our official inside joke 🕊️</h2>
+  <div class="bird">🕊️</div>
+  <div class="card joke">"Arey arey udo mat, tum to udne ke liye bani ho"</div>
+  <p>Fly high Gadhi, I'll be right here cheering for you. 🥹</p>
+</section>
+
+<section>
+  <h2>Official Status 📋</h2>
+  <div class="card">Girlfriend: Verified ✅<br>Gadhi level: Legendary 🫏👑<br>Karan's luck: 100/100 🍀</div>
+</section>
+
+<section>
+  <h2>So... one important question 🥺</h2>
+  <p>Even though you're already my girlfriend, Saniya, will you go out with me... again?</p>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No</button>
+  <p id="msg"></p>
+</section>
+
+<script>
+const no=document.getElementById('no'), yes=document.getElementById('yes'), msg=document.getElementById('msg');
+function run(){
+  no.style.position='fixed';
+  no.style.left=Math.random()*(window.innerWidth-100)+'px';
+  no.style.top=Math.random()*(window.innerHeight-60)+'px';
+}
+no.addEventListener('mouseover',run);
+no.addEventListener('touchstart',e=>{e.preventDefault();run();});
+no.addEventListener('click',()=>{msg.textContent='Nice try Gadhi 😏 that button is broken.'});
+yes.addEventListener('click',()=>{
+  msg.textContent='YAYYY 🎉 Date night is locked in. I love you Saniya! 💕';
+  yes.textContent='Best choice ever 😎';
+});
+</script>
+</body>
+</html>
