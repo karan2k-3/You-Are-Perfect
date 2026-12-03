@@ -29,6 +29,28 @@ button:active{transform:scale(.96)}
 .pl.show{opacity:1;transform:none}
 .poem{font-size:1.1rem;line-height:1.6}
 
+/* wallet splash */
+#splash{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background-color:#3a1020;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url('start.jpg');background-size:cover;background-position:center;transition:opacity 1s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.wal-wrap{display:flex;flex-direction:column;align-items:center;gap:34px;cursor:pointer}
+.wal-hint{transition:opacity .4s;animation:hint 2s ease-in-out infinite}
+.wallet{position:relative;width:min(80vw,280px);height:180px;perspective:800px;animation:bob 3s ease-in-out infinite;margin-top:60px}
+.wallet>div{position:absolute;left:0;right:0}
+.w-back{top:0;height:180px;border-radius:14px;background:#7a2e45;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.w-ticket{left:12px;right:12px;top:22px;height:140px;border-radius:10px;background:#fff;color:#333;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;z-index:1;transition:transform 1.2s cubic-bezier(.2,.8,.3,1) .7s}
+.w-ticket small{color:#999;letter-spacing:2px;font-size:.7rem}
+.w-ticket b{font-size:1.15rem;color:#e63462}
+.w-ticket span{font-size:.8rem;color:#777}
+.w-front{bottom:0;height:118px;border-radius:6px 6px 14px 14px;background:linear-gradient(160deg,#b0405f,#8c2f4b);border-top:2px dashed rgba(255,255,255,.35);z-index:2}
+.w-flap{top:0;height:96px;border-radius:14px 14px 50% 50%/14px 14px 40px 40px;background:linear-gradient(180deg,#c14b6b,#a23a58);transform-origin:top center;transition:transform .8s ease;z-index:3}
+.w-clasp{left:50%;right:auto;top:74px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#ffd36b;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity .3s;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.wallet.open .w-flap{transform:rotateX(180deg);z-index:0}
+.wallet.open .w-clasp{opacity:0}
+.wallet.open .w-ticket{transform:translateY(-135px) scale(1.12)}
+.w-title{opacity:0;transform:translateY(12px);transition:opacity 1s ease 1.4s,transform 1s ease 1.4s;margin:0}
+#splash.opened .w-title{opacity:1;transform:none}
+#splash.opened .wal-hint{opacity:0;animation:none}
+
 /* ticket */
 .tiltwrap{perspective:900px}
 .ticket{position:relative;overflow:hidden;background:#fff;color:#333;border-radius:18px;width:min(92vw,420px);padding:22px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .15s ease-out;animation:bob 4s ease-in-out infinite}
@@ -107,18 +129,38 @@ body.rumble .page.active{animation:rumble .08s infinite}
 </style>
 </head>
 <body>
+
+<!-- WALLET INTRO -->
+<div id="splash" onclick="openSite()">
+  <div class="wal-wrap">
+    <p class="wal-hint">Tap the wallet 👇</p>
+    <div class="wallet" id="wallet">
+      <div class="w-back"></div>
+      <div class="w-ticket">
+        <small>BOARDING PASS ✈️</small>
+        <b>YOUR TICKET TO LOVE 💖</b>
+        <span>Saniya · 19 May → Forever</span>
+      </div>
+      <div class="w-front"></div>
+      <div class="w-flap"></div>
+      <div class="w-clasp">💖</div>
+    </div>
+    <h1 class="w-title">Your Ticket to Love 💌</h1>
+  </div>
+</div>
+
 <div id="bg"></div>
 <canvas id="cv"></canvas>
 <div id="flash"></div>
 <div id="lines"></div>
 <div id="wipe"></div>
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="song" src="song.mp3" preload="auto"></audio>
 <button id="mute" onclick="toggleSong()">🔊</button>
 <div class="cloud" style="top:12%;animation-duration:40s">☁️</div>
 <div class="cloud" style="top:70%;animation-duration:60s;font-size:6rem">☁️</div>
 <div class="plane" id="plane">✈️</div>
 
-<!-- PAGE 1 -->
+<!-- PAGE 1: boarding pass -->
 <div class="page active">
   <p>✈️ Now boarding...</p>
   <div class="tiltwrap">
@@ -160,7 +202,7 @@ body.rumble .page.active{animation:rumble .08s infinite}
   <button class="later" onclick="next()">Yallah habibti 💃</button>
 </div>
 
-<!-- PAGE 5: ask -->
+<!-- PAGE 5: the ask -->
 <div class="page long" data-fx="poem">
   <h1 data-type>Saniya Khushi Gurbani 💖</h1>
   <p class="poem">
@@ -191,9 +233,10 @@ const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DEF_PHOTO="url('PHOTO-2026-12-03-13-48-06%202.jpg')";
 const DEF_OV="linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6))";
+const START=93; // song start time: 1:33 in seconds
 const pages=[...document.querySelectorAll('.page')];
 const dots=$('#dots'),wipe=$('#wipe'),song=$('#song');
-let cur=0,busy=false,started=false,timers=[];
+let cur=0,busy=false,started=false,opened=false,timers=[];
 
 pages.forEach(()=>dots.appendChild(document.createElement('span')));
 dots.children[0].classList.add('on');
@@ -209,6 +252,26 @@ for(let i=0;i<16;i++){
   document.body.appendChild(a);
 }
 
+/* music */
+function startSong(){
+  song.currentTime=START;
+  song.play().then(()=>$('#mute').classList.add('show')).catch(()=>{});
+  song.addEventListener('loadedmetadata',()=>{if(song.currentTime<START-1)song.currentTime=START},{once:true});
+}
+song.addEventListener('ended',()=>{song.currentTime=START;song.play()});
+function toggleSong(){const b=$('#mute');if(song.paused){song.play();b.textContent='🔊'}else{song.pause();b.textContent='🔇'}}
+
+/* wallet intro */
+function openSite(){
+  if(opened)return;opened=true;
+  startSong();
+  $('#wallet').classList.add('open');
+  $('#splash').classList.add('opened');
+  setTimeout(()=>$('#splash').classList.add('hide'),3600);
+  setTimeout(()=>$('#splash').remove(),4700);
+}
+
+/* pages */
 function setBg(p){
   const photo=p.dataset.photo?"url('"+encodeURI(p.dataset.photo)+"')":DEF_PHOTO;
   document.documentElement.style.setProperty('--photo',photo);
@@ -257,13 +320,11 @@ function go(n){
 }
 function next(){go(cur+1)}
 function swoosh(){const p=$('#plane');p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
-function toggleSong(){const b=$('#mute');if(song.paused){song.play();b.textContent='🔊'}else{song.pause();b.textContent='🔇'}}
 
 function takeoff(){
   if(started)return;started=true;
   document.body.classList.add('flying','rumble');
   $('#lines').classList.add('on');
-  song.play().then(()=>$('#mute').classList.add('show')).catch(()=>{});
   swoosh();
   setTimeout(()=>{document.body.classList.remove('rumble');$('#lines').classList.remove('on');next()},1300);
 }
