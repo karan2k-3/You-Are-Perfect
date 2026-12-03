@@ -320,7 +320,7 @@ function zap(){const f=$('#flash');f.classList.remove('zap');void f.offsetWidth;
 function clearFx(){timers.forEach(clearInterval);timers=[]}
 function startFx(p){
   const k=p.dataset.fx;
-  if(k==='storm'){timers.push(setInterval(()=>spawn('fall',['💧','💖','⚡','💕']),300));timers.push(setInterval(zap,2800))}
+  if(k==='storm'){timers.push(setInterval(zap,2800))}
   if(k==='hearts')timers.push(setInterval(()=>spawn('rise',['💖','💕','✨','🕊️']),500));
   if(k==='poem')timers.push(setInterval(()=>spawn('rise',['💖','💕','✨']),750));
 }
