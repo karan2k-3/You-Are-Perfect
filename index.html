@@ -3,68 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>You Are Perfect 💖</title>
+<title>You Are Perfect ✈️💖</title>
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#ffdde1,#ee9ca7);color:#333;text-align:center;overflow-x:hidden}
-  section{padding:60px 20px}
-  h1{font-size:2.4rem}
-  .card{background:#fff;border-radius:16px;padding:20px;max-width:420px;margin:15px auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}
-  button{font-size:1.1rem;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;margin:8px}
-  #yes{background:#e63462;color:#fff}
-  #no{background:#ddd}
-  .joke{font-style:italic;font-size:1.2rem}
-  .bird{font-size:3rem;display:inline-block;animation:fly 3s ease-in-out infinite}
-  @keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;overflow:hidden;color:#fff}
+#bg{position:fixed;inset:0;background-color:#ee9ca7;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('PHOTO-2026-12-03-13-48-06%202.jpg');background-size:cover;background-position:center;z-index:0;transition:transform 8s ease}
+body.flying #bg{transform:scale(1.15)}
+.page{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transform:translateY(60px) scale(.96);transition:all .8s ease}
+.page.active{opacity:1;pointer-events:auto;transform:none}
+.page.gone{opacity:0;transform:translateY(-80px) scale(1.04)}
+h1{font-size:2.2rem;margin:.3em 0;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+h2{font-size:1.6rem;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+p{font-size:1.1rem;max-width:460px;line-height:1.5;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+button{font-size:1.1rem;padding:12px 26px;border:none;border-radius:999px;cursor:pointer;margin:8px;background:#e63462;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+button.alt{background:#fff;color:#333}
+.ticket{background:#fff;color:#333;border-radius:18px;width:min(92vw,420px);padding:22px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.ticket .row{display:flex;justify-content:space-between;margin:8px 0}
+.ticket small{color:#999;display:block;font-size:.7rem;letter-spacing:1px}
+.ticket b{font-size:1.1rem}
+.ticket hr{border:none;border-top:2px dashed #ddd;margin:14px 0}
+.big{font-size:2.4rem;display:flex;justify-content:space-between;align-items:center}
+.glass{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:18px;max-width:440px;margin:10px 0}
+.plane{position:fixed;font-size:3.5rem;z-index:5;left:-120px;top:40%;pointer-events:none}
+.plane.go{animation:cross 2.2s ease-in forwards}
+@keyframes cross{0%{left:-120px;top:60%;transform:rotate(-15deg)}100%{left:110vw;top:10%;transform:rotate(-15deg)}}
+.cloud{position:fixed;font-size:4rem;opacity:.5;z-index:1;animation:drift linear infinite;pointer-events:none}
+@keyframes drift{from{left:-100px}to{left:110vw}}
+.dots{position:fixed;bottom:18px;left:0;right:0;text-align:center;z-index:3}
+.dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 4px}
+.dots span.on{background:#fff}
+.heart{position:fixed;bottom:-40px;z-index:6;animation:up 3s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 </style>
 </head>
 <body>
+<div id="bg"></div>
+<div class="cloud" style="top:12%;animation-duration:40s">☁️</div>
+<div class="cloud" style="top:70%;animation-duration:60s;font-size:6rem">☁️</div>
+<div class="plane" id="plane">✈️</div>
 
-<section>
-  <h1>Hey Saniya 👀💖</h1>
-  <p>aka <b>Gadhi</b>. I made this whole website just for you. Yes, I'm that whipped. 😌</p>
-</section>
+<div class="page active">
+  <p>✈️ Now boarding...</p>
+  <div class="ticket">
+    <div class="row"><div><small>PASSENGER</small><b>SANIYA (GADHI)</b></div><div><small>SEAT</small><b>1A</b></div></div>
+    <div class="big"><span>MEL</span><span>💖</span><span>FOREVER</span></div>
+    <hr>
+    <div class="row"><div><small>FLIGHT</small><b>LOVE 001</b></div><div><small>CLASS</small><b>First Class</b></div><div><small>GATE</small><b>My Heart</b></div></div>
+  </div>
+  <button onclick="takeoff()">Take off ✈️</button>
+</div>
 
-<section>
-  <h2>Reasons I'm the luckiest guy alive 🍀</h2>
-  <div class="card">1. You make my worst days better 💕</div>
-  <div class="card">2. You laugh at my terrible jokes (mostly) 😂</div>
-  <div class="card">3. You put up with my coding obsession 💻</div>
-  <div class="card">4. You are literally perfect. Hence the repo name 😎</div>
-</section>
+<div class="page">
+  <h1>Welcome aboard, Saniya 💖</h1>
+  <p>Captain Karan speaking. Please keep your seatbelt fastened, because this whole website is just for you. 😌</p>
+  <button onclick="next()">Climb higher ☁️</button>
+</div>
 
-<section>
-  <h2>Our official inside joke 🕊️</h2>
-  <div class="bird">🕊️</div>
-  <div class="card joke">"Arey arey udo mat, tum to udne ke liye bani ho"</div>
-  <p>Fly high Gadhi, I'll be right here cheering for you. 🥹</p>
-</section>
+<div class="page">
+  <h2>Why I'm the luckiest guy on this flight 🍀</h2>
+  <div class="glass">You make my worst days better 💕</div>
+  <div class="glass">You laugh at my terrible jokes (mostly) 😂</div>
+  <div class="glass">You put up with my coding obsession 💻</div>
+  <div class="glass">You are literally perfect. Hence the repo name 😎</div>
+  <button onclick="next()">Keep flying ✈️</button>
+</div>
 
-<section>
-  <h2>Official Status 📋</h2>
-  <div class="card">Girlfriend: Verified ✅<br>Gadhi level: Legendary 🫏👑<br>Karan's luck: 100/100 🍀</div>
-</section>
+<div class="page">
+  <h2>Our inside joke 🕊️</h2>
+  <div class="glass" style="font-style:italic;font-size:1.25rem">"Arey arey udo mat, tum to udne ke liye bani ho"</div>
+  <p>And that's exactly why I'm asking you the next thing, Gadhi... 🥹</p>
+  <button onclick="next()">Almost there 🌅</button>
+</div>
 
-<section>
-  <h2>So... one important question 🥺</h2>
-  <p>Even though you're already my girlfriend, Saniya, will you go out with me... again?</p>
-  <button id="yes">Yes 💖</button>
-  <button id="no">No</button>
+<div class="page">
+  <h1>Saniya... 🥺</h1>
+  <h2>Would you be my permanent flying partner? ✈️💖</h2>
+  <p>(Yes, I know you're already my girlfriend. This is the upgrade.)</p>
+  <div>
+    <button id="yes">Yes, forever 💖</button>
+    <button id="no" class="alt">No</button>
+  </div>
   <p id="msg"></p>
-</section>
+</div>
+
+<div class="dots" id="dots"></div>
 
 <script>
-const no=document.getElementById('no'), yes=document.getElementById('yes'), msg=document.getElementById('msg');
-function run(){
-  no.style.position='fixed';
-  no.style.left=Math.random()*(window.innerWidth-100)+'px';
-  no.style.top=Math.random()*(window.innerHeight-60)+'px';
+const pages=[...document.querySelectorAll('.page')];
+const dots=document.getElementById('dots');
+pages.forEach(()=>dots.appendChild(document.createElement('span')));
+let cur=0;
+dots.children[0].classList.add('on');
+function show(n){
+  const old=pages[cur];
+  old.classList.remove('active');old.classList.add('gone');
+  setTimeout(()=>old.classList.remove('gone'),800);
+  cur=n;pages[cur].classList.add('active');
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
 }
+function next(){if(cur<pages.length-1)show(cur+1)}
+function swoosh(){const p=document.getElementById('plane');p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
+function takeoff(){document.body.classList.add('flying');swoosh();setTimeout(next,900)}
+
+const no=document.getElementById('no'),yes=document.getElementById('yes'),msg=document.getElementById('msg');
+function run(e){if(e)e.preventDefault();no.style.position='fixed';no.style.left=Math.random()*(innerWidth-100)+'px';no.style.top=Math.random()*(innerHeight-60)+'px'}
 no.addEventListener('mouseover',run);
-no.addEventListener('touchstart',e=>{e.preventDefault();run();});
-no.addEventListener('click',()=>{msg.textContent='Nice try Gadhi 😏 that button is broken.'});
+no.addEventListener('touchstart',run);
+no.addEventListener('click',()=>msg.textContent='Nice try Gadhi 😏 that button has been grounded.');
 yes.addEventListener('click',()=>{
-  msg.textContent='YAYYY 🎉 Date night is locked in. I love you Saniya! 💕';
-  yes.textContent='Best choice ever 😎';
+  msg.textContent='YAYYY 🎉 Flight confirmed. Permanent flying partners. I love you Saniya! 💕';
+  yes.textContent='Cleared for takeoff 🛫';
+  swoosh();
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div');h.className='heart';
+    h.textContent=['💖','✈️','💕','🕊️'][i%4];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(20+Math.random()*30)+'px';
+    h.style.animationDelay=Math.random()*1.5+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
 });
 </script>
 </body>
